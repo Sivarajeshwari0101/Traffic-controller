@@ -1,0 +1,24 @@
+module tb_traffic_light;
+
+    reg clk = 0;
+    reg rstn;
+    wire [1:0] light;
+
+    traffic_light_simple uut (
+        .clk(clk),
+        .rstn(rstn),
+        .light(light)
+    );
+
+    always #5 clk = ~clk;  
+
+    initial begin
+        $monitor("Time=%0t | Light=%b", $time, light);
+
+        rstn = 0;
+        #12 rstn = 1;
+
+        #100 $finish;
+    end
+
+endmodule
